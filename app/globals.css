@@ -1,0 +1,83 @@
+/* SCAF brand styles.
+   Colours: deep purple #330066, hot pink #FF3399, light pink blush.
+   Fonts: Fraunces for headings, Plus Jakarta Sans for body text.
+   Animations: gentle fade up on load, blinking typewriter cursor. */
+@import "tailwindcss";
+
+@theme {
+  --color-scaf: #330066;
+  --color-scaf-dark: #220045;
+  --color-scaf-mid: #5b2a86;
+  --color-scaf-pink: #ff3399;
+  --color-scaf-pink-dark: #d61f7d;
+  --color-scaf-blush: #fde8f3;
+  --color-scaf-ink: #221133;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
+  background-color: #ffffff;
+  color: var(--color-scaf-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #ff3399;
+  color: #ffffff;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 0.9s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blink {
+    animation: none;
+  }
+}
